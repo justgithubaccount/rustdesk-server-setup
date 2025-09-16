@@ -1,0 +1,37 @@
+services:
+  hbbs:
+    container_name: hbbs
+    image: rustdesk/rustdesk-server:latest
+    restart: unless-stopped
+    command: hbbs -r ${HOST}:21117
+    ports:
+      - "21114:21114"         # API (опционально)
+      - "21115:21115"         # ID server (tcp)
+      - "21116:21116"         # Relay server (tcp)
+      - "21116:21116/udp"     # Relay server (udp)
+      - "21118:21118"         # Websocket rendezvous
+    volumes:
+      - hbbs_data:/root
+    networks:
+      - rustdesk
+
+  hbbr:
+    container_name: hbbr
+    image: rustdesk/rustdesk-server:latest
+    restart: unless-stopped
+    command: hbbr
+    ports:
+      - "21117:21117"         # Relay tcp
+      - "21119:21119"         # Relay websocket
+    volumes:
+      - hbbr_data:/root
+    networks:
+      - rustdesk
+
+volumes:
+  hbbs_data:
+  hbbr_data:
+
+networks:
+  rustdesk:
+    driver: bridge

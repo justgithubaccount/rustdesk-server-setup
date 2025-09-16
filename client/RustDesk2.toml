@@ -1,0 +1,12 @@
+rendezvous_server = '147.45.215.53:21116'
+nat_type = 1
+serial = 0
+unlock_pin = ''
+trusted_devices = ''
+
+[options]
+key = 'deGQiMDJ9wIrYuvXaEGeU8xjRAmGMDL5GGKUj3pzvAI='
+custom-relay-server = '147.45.215.53:21117'
+local-ip-addr = '10.8.0.2'
+custom-rendezvous-server = '147.45.215.53:21116'
+av1-test = 'Y'
